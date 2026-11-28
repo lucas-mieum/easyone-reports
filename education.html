@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이지원 EASY ONE | 보일러 제품 지식 시각 교육 매뉴얼</title>
+  <style>
+    @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
+
+    :root {
+      --bg-base: #F0F3F5;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #E5EBEF;
+      --color-main: #183448;
+      --color-sub: #396F86;
+      --color-accent: #E99542;
+      --color-accent-light: #FDF3E8;
+      --color-text: #1E293B;
+      --color-text-muted: #526474;
+      --color-border: #D5DFE6;
+      --color-success: #2A7B5C;
+      --color-danger: #C84B4B;
+      --sidebar-width: 280px;
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-base);
+      color: var(--color-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Layout */
+    .app-container {
+      display: flex;
+      min-height: 100vh;
+    }
+
+    /* Sidebar Navigation */
+    .sidebar {
+      width: var(--sidebar-width);
+      background-color: var(--color-main);
+      color: #FFFFFF;
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      display: flex;
+      flex-direction: column;
+      z-index: 100;
+      transition: transform 0.25s ease;
+    }
+
+    .brand-header {
+      padding: 24px 20px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .brand-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--color-accent);
+      background: rgba(233, 149, 66, 0.15);
+      padding: 3px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .brand-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.3;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: #A6BCCB;
+      margin-top: 4px;
+    }
+
+    /* Search & Progress in Sidebar */
+    .sidebar-tools {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    .search-box {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 9px 12px 9px 34px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .search-box input::placeholder {
+      color: #94AEC0;
+    }
+
+    .search-box input:focus {
+      outline: none;
+      border-color: var(--color-accent);
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 15px;
+      height: 15px;
+      stroke: #94AEC0;
+    }
+
+    .progress-wrap {
+      font-size: 12px;
+      color: #C7D7E2;
+    }
+
+    .progress-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .progress-bar-bg {
+      height: 6px;
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 3px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--color-accent);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+
+    /* Chapter Nav List */
+    .nav-list {
+      flex: 1;
+      overflow-y: auto;
+      padding: 12px 12px;
+      list-style: none;
+    }
+
+    .nav-item {
+      margin-bottom: 4px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      color: #CBD8E2;
+      padding: 10px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: #FFFFFF;
+    }
+
+    .nav-btn.active {
+      background: var(--color-sub);
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .nav-num {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-right: 8px;
+      min-width: 20px;
+    }
+
+    .nav-title-text {
+      flex: 1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .nav-check {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-left: 8px;
+      flex-shrink: 0;
+    }
+
+    .nav-check.done {
+      background: var(--color-accent);
+      border-color: var(--color-accent);
+    }
+
+    .sidebar-footer {
+      padding: 14px 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      display: flex;
+      gap: 8px;
+    }
+
+    .btn-print {
+      flex: 1;
+      padding: 9px 12px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-family: inherit;
+    }
+
+    .btn-print:hover {
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    /* Mobile Header */
+    .mobile-header {
+      display: none;
+      background: var(--color-main);
+      color: #FFFFFF;
+      padding: 14px 18px;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 90;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: #FFFFFF;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    /* Main Content Area */
+    .main-content {
+      flex: 1;
+      margin-left: var(--sidebar-width);
+      padding: 36px 44px 80px;
+      max-width: 1120px;
+    }
+
+    /* Search Result Banner */
+    .search-results-panel {
+      background: var(--bg-surface);
+      border: 2px solid var(--color-accent);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      margin-bottom: 28px;
+      display: none;
+    }
+
+    .search-results-panel.visible {
+      display: block;
+    }
+
+    .search-result-item {
+      padding: 10px 0;
+      border-bottom: 1px solid var(--color-border);
+      cursor: pointer;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-item:hover .sr-title {
+      color: var(--color-accent);
+    }
+
+    /* Chapter Section Structure */
+    .chapter-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-lg);
+      padding: 36px 40px;
+      margin-bottom: 32px;
+    }
+
+    .chapter-header {
+      border-bottom: 2px solid var(--color-main);
+      padding-bottom: 20px;
+      margin-bottom: 28px;
+    }
+
+    .chapter-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--color-sub);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    .chapter-title {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--color-main);
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+    }
+
+    .learning-goal {
+      background: var(--bg-base);
+      border-left: 4px solid var(--color-accent);
+      padding: 12px 16px;
+      border-radius: 0 6px 6px 0;
+      font-size: 14px;
+      color: var(--color-text);
+    }
+
+    .learning-goal strong {
+      color: var(--color-main);
+      margin-right: 6px;
+    }
+
+    /* Common 8-Step Subsections */
+    .section-block {
+      margin-bottom: 32px;
+    }
+
+    .section-block:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--color-main);
+      margin-bottom: 14px;
+    }
+
+    .section-step-badge {
+      background: var(--color-main);
+      color: #FFFFFF;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+    }
+
+    /* 2. Key Terms Grid */
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .term-box {
+      background: var(--bg-base);
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .term-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-sub);
+      margin-bottom: 4px;
+    }
+
+    .term-desc {
+      font-size: 13.5px;
+      color: var(--color-text);
+    }
+
+    /* 3. Visual Diagram Frame */
+    .visual-frame {
+      background: #FAFBFD;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      overflow-x: auto;
+    }
+
+    .visual-caption {
+      font-size: 12.5px;
+      color: var(--color-text-muted);
+      margin-top: 10px;
+      text-align: center;
+    }
+
+    /* Data Tables & Matrix */
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      margin-top: 8px;
+    }
+
+    .data-table th {
+      background: var(--color-main);
+      color: #FFFFFF;
+      font-weight: 600;
+      text-align: left;
+      padding: 11px 14px;
+      border: 1px solid var(--color-main);
+    }
+
+    .data-table td {
+      padding: 11px 14px;
+      border: 1px solid var(--color-border);
+      vertical-align: top;
+    }
+
+    .data-table tr:nth-child(even) td {
+      background: #F8FAFC;
+    }
+
+    .tag-core {
+      display: inline-block;
+      background: var(--color-accent-light);
+      color: #B45D0E;
+      border: 1px solid #F3C697;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-sub {
+      display: inline-block;
+      background: #E6EFF4;
+      color: var(--color-sub);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    .tag-discontinued {
+      display: inline-block;
+      background: #F3E8E8;
+      color: var(--color-danger);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 4px;
+    }
+
+    /* 5. Practical Application List */
+    .practice-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .practice-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 16px;
+      background: #F8FAFC;
+      border: 1px solid var(--color-border);
+      border-radius: var(--radius-md);
+      font-size: 14px;
+    }
+
+    .role-badge {
+      background: var(--color-sub);
+      color: #FFFFFF;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      height: fit-content;
+      white-space: nowrap;
+      margin-top: 2px;
+    }
+
+    /* 6. Interactive Checklist */
+    .checklist-box {
+      background: var(--bg-base);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+    }
+
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 7px 0;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .check-row input[type="checkbox"] {
+      margin-top: 4px;
+      accent-color: var(--color-main);
+      width: 16px;
+      height: 16px;
+    }
+
+    /* 7. Summary Box */
+    .summary-box {
+      background: #EDF3F7;
+      border: 1px solid #C6D7E3;
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      font-size: 14px;
+    }
+
+    .summary-box ul {
+      padding-left: 18px;
+    }
+
+    .summary-box li {
+      margin-bottom: 5px;
+    }
+
+    /* 8. Quiz Box */
+    .quiz-box {
+      border: 1.5px solid var(--color-sub);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      background: #FFFFFF;
+    }
+
+    .quiz-q {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--color-main);
+      margin-bottom: 12px;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-opt {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--color-border);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13.5px;
+      transition: background 0.15s;
+    }
+
+    .quiz-opt:hover {
+      background: var(--bg-base);
+    }
+
+    .quiz-feedback {
+      display: none;
+      padding: 12px 14px;
+      border-radius: 6px;
+      font-size: 13.5px;
+      margin-top: 10px;
+    }
+
+    .quiz-feedback.correct {
+      display: block;
+      background: #E8F5EF;
+      border: 1px solid #A7D7C2;
+      color: #1D5B43;
+    }
+
+    .quiz-feedback.wrong {
+      display: block;
+      background: #FCEEEE;
+      border: 1px solid #E5B4B4;
+      color: #8E2E2E;
+    }
+
+    /* Chapter Complete Footer */
+    .chapter-footer {
+      margin-top: 28px;
+      padding-top: 20px;
+      border-top: 1px solid var(--color-border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-complete {
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: 1.5px solid var(--color-main);
+      background: #FFFFFF;
+      color: var(--color-main);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-complete.completed {
+      background: var(--color-success);
+      border-color: var(--color-success);
+      color: #FFFFFF;
+    }
+
+    .btn-next {
+      padding: 10px 20px;
+      border-radius: 6px;
+      border: none;
+      background: var(--color-main);
+      color: #FFFFFF;
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-next:hover {
+      background: var(--color-sub);
+    }
+
+    .verify-note {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      background: #FFF9F2;
+      border: 1px solid #F2D7B6;
+      padding: 8px 12px;
+      border-radius: 6px;
+      margin-top: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .mobile-header {
+        display: flex;
+      }
+      .sidebar {
+        transform: translateX(-100%);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 20px 16px 60px;
+      }
+      .chapter-card {
+        padding: 24px 18px;
+      }
+    }
+
+    /* Print & PDF Export Styles (A4 Optimized) */
+    @media print {
+      body {
+        background: #FFFFFF;
+        font-size: 10.5pt;
+      }
+      .sidebar, .mobile-header, .chapter-footer, .search-results-panel {
+        display: none !important;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 0;
+        max-width: 100%;
+      }
+      .chapter-card {
+        display: block !important;
+        border: none;
+        padding: 0;
+        margin-bottom: 24pt;
+        page-break-after: always;
+      }
+      .chapter-card:last-child {
+        page-break-after: auto;
+      }
+      .visual-frame, .quiz-box, .term-box, .practice-item {
+        break-inside: avoid;
+      }
+      @page {
+        size: A4 portrait;
+        margin: 14mm 14mm 14mm 14mm;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Mobile Top Header -->
+  <header class="mobile-header">
+    <div>
+      <strong>이지원 EASY ONE</strong> <span style="font-size:12px; opacity:0.8;">| 제품 교육 매뉴얼</span>
+    </div>
+    <button class="menu-toggle" onclick="toggleSidebar()">목차 열기</button>
+  </header>
+
+  <div class="app-container">
+    <!-- Left Navigation Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand-header">
+        <span class="brand-badge">운영사 · 올바로</span>
+        <div class="brand-title">이지원 EASY ONE</div>
+        <div class="brand-sub">보일러 제품 지식 시각 교육 매뉴얼</div>
+      </div>
+
+      <div class="sidebar-tools">
+        <div class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="searchInput" placeholder="용어·모델명 검색 (예: 응축수, NCB)" oninput="handleSearch(this.value)" />
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span>학습 진도율</span>
+            <span id="progressText">0 / 8 완료 (0%)</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="progressBar"></div>
+          </div>
+        </div>
+      </div>
+
+      <ul class="nav-list" id="navList"></ul>
+
+      <div class="sidebar-footer">
+        <button class="btn-print" onclick="printAllChapters()">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          전체 교재 A4 인쇄 / PDF 저장
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="search-results-panel" id="searchResultsPanel">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="color:var(--color-main);">검색 결과 (<span id="searchCount">0</span>건)</strong>
+          <button onclick="clearSearch()" style="background:none; border:none; color:var(--color-sub); cursor:pointer; font-size:12.5px; font-weight:600;">닫기 ✕</button>
+        </div>
+        <div id="searchResultsList"></div>
+      </div>
+
+      <div id="chapterContainer"></div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. MASTER COURSE & PRODUCT DATA (데이터와 레이아웃 분리 구조)
+    // =========================================================================
+    const COURSE_DATA = {
+      meta: {
+        brand: "이지원 EASY ONE",
+        operator: "올바로",
+        sourceDate: "2026-10-28",
+        instructor: "주세진",
+        version: "v1.0"
+      },
+      chapters: [
+        {
+          id: "ch01",
+          num: "01",
+          title: "보일러의 기본 원리",
+          goal: "콘덴싱 보일러와 일반 저녹스 보일러의 열교환 작동 원리 차이를 이해하고, 배수구(응축수) 유무에 따른 설치 조건과 정부 지원금 현황을 정확히 안내할 수 있습니다.",
+          terms: [
+            { name: "콘덴싱 보일러 (Condensing)", desc: "가스를 연소할 때 발생하는 140~180°C의 고온 배기가스 잠열을 한 번 더 회수해 열효율을 높이고, 배출 온도를 60~70°C로 낮추는 고효율 친환경 보일러입니다." },
+            { name: "일반 저녹스 보일러 (Low-NOx)", desc: "질소산화물(NOx) 배출량을 줄인 보급형 가스보일러로, 콘덴싱처럼 배기가스를 재가열(잠열 회수)하는 구조는 아닙니다." },
+            { name: "응축수 (Condensate)", desc: "콘덴싱 보일러 내부에서 고온의 배기가스가 급격히 식으면서 생성되는 물입니다. 반드시 배수구를 통해 외부로 배출해야 고장을 방지할 수 있습니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 250" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left: 일반 저녹스 -->
+              <rect x="15" y="15" width="350" height="220" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <rect x="15" y="15" width="350" height="36" rx="8" fill="#396F86"/>
+              <text x="190" y="38" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">A. 일반 저녹스 보일러 (1차 열교환)</text>
+              
+              <rect x="45" y="80" width="90" height="50" rx="6" fill="#F0F3F5" stroke="#183448" stroke-width="1.5"/>
+              <text x="90" y="103" fill="#183448" font-size="12" font-weight="700" text-anchor="middle">버너 연소</text>
+              <text x="90" y="119" fill="#526474" font-size="11" text-anchor="middle">1차 가열</text>
+
+              <line x1="135" y1="105" x2="185" y2="105" stroke="#E99542" stroke-width="2.5" marker-end="url(#arrowOrange)"/>
+
+              <rect x="190" y="80" width="145" height="50" rx="6" fill="#FDF3E8" stroke="#E99542" stroke-width="1.5"/>
+              <text x="262" y="103" fill="#B45D0E" font-size="12" font-weight="700" text-anchor="middle">연통 직접 배출</text>
+              <text x="262" y="119" fill="#B45D0E" font-size="11" text-anchor="middle">배기 온도: 140~180°C</text>
+
+              <rect x="45" y="155" width="290" height="60" rx="6" fill="#F8FAFC" stroke="#D5DFE6"/>
+              <text x="60" y="178" fill="#183448" font-size="12" font-weight="700">• 설치 핵심 조건: 배수구 불필요 (응축수 미발생)</text>
+              <text x="60" y="198" fill="#526474" font-size="11.5">• 용도: 배수구가 없는 구축 아파트·빌라의 보급형 교체</text>
+
+              <!-- Right: 콘덴싱 -->
+              <rect x="395" y="15" width="350" height="220" rx="8" fill="#FFFFFF" stroke="#183448" stroke-width="1.5"/>
+              <rect x="395" y="15" width="350" height="36" rx="8" fill="#183448"/>
+              <text x="570" y="38" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">B. 콘덴싱 보일러 (2차 잠열 회수)</text>
+
+              <rect x="415" y="75" width="78" height="50" rx="6" fill="#F0F3F5" stroke="#183448" stroke-width="1.5"/>
+              <text x="454" y="98" fill="#183448" font-size="11.5" font-weight="700" text-anchor="middle">1차 가열</text>
+              <text x="454" y="113" fill="#526474" font-size="10.5" text-anchor="middle">고온 배기</text>
+
+              <line x1="493" y1="100" x2="520" y2="100" stroke="#396F86" stroke-width="2"/>
+
+              <rect x="523" y="75" width="95" height="50" rx="6" fill="#E6EFF4" stroke="#396F86" stroke-width="1.5"/>
+              <text x="570" y="98" fill="#183448" font-size="11.5" font-weight="700" text-anchor="middle">2차 잠열 회수</text>
+              <text x="570" y="113" fill="#396F86" font-size="10.5" text-anchor="middle">급속 냉각·재활용</text>
+
+              <line x1="618" y1="100" x2="642" y2="100" stroke="#396F86" stroke-width="2"/>
+
+              <rect x="645" y="75" width="85" height="50" rx="6" fill="#E8F5EF" stroke="#2A7B5C" stroke-width="1.5"/>
+              <text x="687" y="98" fill="#1D5B43" font-size="11.5" font-weight="700" text-anchor="middle">저온 배출</text>
+              <text x="687" y="113" fill="#1D5B43" font-size="10.5" text-anchor="middle">60~70°C</text>
+
+              <!-- Condensate Drain Arrow -->
+              <line x1="570" y1="125" x2="570" y2="152" stroke="#E99542" stroke-width="2.5"/>
+              <rect x="415" y="155" width="315" height="60" rx="6" fill="#FDF3E8" stroke="#E99542"/>
+              <text x="430" y="178" fill="#B45D0E" font-size="12" font-weight="700">• 필수 조건: 응축수 배출용 '배수구' 반드시 필요</text>
+              <text x="430" y="198" fill="#183448" font-size="11.5">• 특징: 높은 열효율 / 배수구 없는 현장 설치 불가</text>
+            </svg>
+          `,
+          visualCaption: "그림 1-1. 일반 저녹스 보일러와 콘덴싱 보일러의 열교환 구조 및 배수구 필수 여부 비교",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:18%;">구분 항목</th>
+                  <th style="width:41%;">콘덴싱 보일러 (주력)</th>
+                  <th style="width:41%;">일반 저녹스 보일러 (보급형)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>열교환 방식</strong></td>
+                  <td>1차 현열 + 2차 배기가스 잠열 회수 (2중 열교환)</td>
+                  <td>1차 현열 열교환 후 배기가스 즉시 배출</td>
+                </tr>
+                <tr>
+                  <td><strong>배기가스 온도</strong></td>
+                  <td>약 60°C ~ 70°C (저온 배출)</td>
+                  <td>약 140°C ~ 180°C (고온 배출)</td>
+                </tr>
+                <tr>
+                  <td><strong>응축수 및 배수구</strong></td>
+                  <td>응축수 발생 → <strong>배수구 필수</strong></td>
+                  <td>응축수 미발생 → <strong>배수구 불필요</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>정부 보조금 현황</strong></td>
+                  <td colspan="2"><strong>일반 가정 대상 친환경 보일러 보조금 사업 종료</strong> (상세페이지 내 구형 보조금 배너 노출 금지)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="verify-note">※ [기준일: 2026-10-28 사내 교육 기준] 일반 소비자 대상 친환경 보일러 지원금 정책은 종료되었으며, 차세대 히트펌프 지원 사업은 초기 설치비(약 1,000만 원대)가 높은 고가 설비로 당사 일반 가정 주력 품목이 아닙니다. (세부 지자체 저소득층 지원 여부는 환경부 공고 별도 확인 필요)</div>
+          `,
+          practices: [
+            { role: "상품 등록", text: "기존 상세페이지 템플릿을 복사해 신규 상품을 등록할 때 '친환경 보일러 정부 지원금/보조금 대상' 문구 및 배너가 남아 있다면 즉시 삭제합니다." },
+            { role: "고객 상담", text: "고객이 콘덴싱 모델을 희망할 경우 반드시 설치 위치(다용도실·베란다) 바닥에 '응축수 배수구'가 있는지 먼저 확인합니다. 배수구가 없다면 일반 저녹스 모델을 안내해야 합니다." },
+            { role: "콘텐츠 기획", text: "'일반 보일러는 저녹스가 아닌가요?'라는 고객 오해를 방지하기 위해, 상품명 및 상세페이지에 '일반 저녹스 보일러'로 명확히 표기합니다." }
+          ],
+          checklist: [
+            "상세페이지 및 썸네일에서 만료된 '정부 친환경 지원금' 안내 배너를 제거했는가?",
+            "콘덴싱 상품 안내 시 '배수구 유무 확인 필수' 안내 문구가 포함되었는가?",
+            "일반 보일러를 '일반 저녹스 보일러'로 정확히 표기했는가?"
+          ],
+          summary: [
+            "콘덴싱 보일러는 140~180°C 배기가스를 식혀 재활용하므로 배기 온도가 60~70°C로 낮고 효율이 높습니다.",
+            "열을 식히는 과정에서 '응축수'가 발생하므로 콘덴싱은 반드시 배수구가 있는 곳에만 설치할 수 있습니다.",
+            "일반 소비자 대상 친환경 보일러 정부 지원금은 종료되었으므로 상품 페이지에 표기하지 않습니다."
+          ],
+          quiz: {
+            question: "Q1. 다용도실에 바닥 배수구가 없는 구축 아파트 고객이 가스효율이 좋은 콘덴싱 보일러 설치를 문의했습니다. 가장 적절한 안내는?",
+            options: [
+              "콘덴싱 보일러는 배수구가 없어도 연통으로 물이 증발하므로 바로 설치 가능합니다.",
+              "콘덴싱 보일러는 응축수가 발생해 배수구가 필수이므로, 배수구가 없다면 일반 저녹스 보일러로 설치해야 합니다.",
+              "정부 지원금을 신청하면 배수구 공사를 무료로 지원받을 수 있습니다."
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 콘덴싱 보일러는 배기가스를 냉각하는 과정에서 응축수가 생성되므로 배수구가 필수입니다. 배수구가 없는 현장에는 일반 저녹스 보일러를 설치해야 합니다."
+          }
+        },
+        {
+          id: "ch02",
+          num: "02",
+          title: "브랜드별 제품 라인업",
+          goal: "당사(이지원·그린에너시스)의 주력 취급 브랜드(경동나비엔, 대성쎌틱)와 보조 취급 브랜드(귀뚜라미, 린나이)의 등급 체계를 구분하고 단종 모델을 식별할 수 있습니다.",
+          terms: [
+            { name: "주력 브랜드 (경동나비엔 · 대성쎌틱)", desc: "당사가 유통 대리점 물량을 대량 매입해 가격 경쟁력과 설치 대응력이 가장 뛰어난 핵심 취급 브랜드입니다." },
+            { name: "보조 브랜드 (귀뚜라미 · 린나이)", desc: "고객이 특정 브랜드를 지정해 요청할 경우 수급하여 설치하는 브랜드로, 자사 주력 브랜드 대비 적극 권장하지는 않습니다." },
+            { name: "단종 모델 식별", desc: "보일러는 1~2년 주기로 신모델이 출시되므로, 구형 단종 모델(DNC, DMB, 스파 등)이 스토어에 노출되지 않도록 관리해야 합니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 280" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Root -->
+              <rect x="270" y="10" width="220" height="38" rx="6" fill="#183448"/>
+              <text x="380" y="34" fill="#FFFFFF" font-size="13.5" font-weight="700" text-anchor="middle">이지원 취급 보일러 브랜드 체계</text>
+              
+              <!-- Connectors -->
+              <path d="M380 48 L380 68 M190 68 L570 68 M190 68 L190 85 M570 68 L570 85" stroke="#396F86" stroke-width="2" fill="none"/>
+
+              <!-- Left Group: 주력 브랜드 -->
+              <rect x="20" y="85" width="340" height="32" rx="5" fill="#E99542"/>
+              <text x="190" y="106" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">★ 주력 브랜드 (대량 매입 · 가격/설치 우위)</text>
+
+              <rect x="20" y="127" width="164" height="140" rx="6" fill="#FFFFFF" stroke="#183448" stroke-width="1.5"/>
+              <text x="102" y="150" fill="#183448" font-size="13" font-weight="800" text-anchor="middle">경동나비엔</text>
+              <text x="32" y="174" fill="#396F86" font-size="11.5" font-weight="700">• 일반 저녹스: NGB</text>
+              <text x="32" y="194" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱 기본: NCB354</text>
+              <text x="32" y="214" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱 고급: NCB553</text>
+              <text x="32" y="234" fill="#B45D0E" font-size="11.5" font-weight="700">• 콘덴싱 최고급: NCB753</text>
+              <text x="32" y="254" fill="#526474" font-size="10.5">(구형 NCB353 → NCB354 리뉴얼)</text>
+
+              <rect x="196" y="127" width="164" height="140" rx="6" fill="#FFFFFF" stroke="#183448" stroke-width="1.5"/>
+              <text x="278" y="150" fill="#183448" font-size="13" font-weight="800" text-anchor="middle">대성쎌틱 (S라인)</text>
+              <text x="208" y="174" fill="#396F86" font-size="11.5" font-weight="700">• 일반 저녹스: DIB</text>
+              <text x="208" y="194" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱 주력: DS320</text>
+              <text x="208" y="214" fill="#526474" font-size="11">• 고급/유럽형: DS7 / DOC</text>
+              <text x="208" y="238" fill="#C84B4B" font-size="11" font-weight="700">✕ 단종: DNC, DQC, DMB, 스파</text>
+
+              <!-- Right Group: 보조 브랜드 -->
+              <rect x="400" y="85" width="340" height="32" rx="5" fill="#396F86"/>
+              <text x="570" y="106" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">보조 브랜드 (고객 지정 요청 시 대응)</text>
+
+              <rect x="400" y="127" width="164" height="140" rx="6" fill="#F8FAFC" stroke="#D5DFE6" stroke-width="1.5"/>
+              <text x="482" y="150" fill="#183448" font-size="13" font-weight="800" text-anchor="middle">귀뚜라미</text>
+              <text x="412" y="174" fill="#396F86" font-size="11.5" font-weight="700">• 일반: 트윈알파 ECO L11</text>
+              <text x="412" y="194" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱(순간식): L20</text>
+              <text x="412" y="214" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱(저탕식): P10</text>
+              <text x="412" y="238" fill="#526474" font-size="10.5">※ 당사 유통 기본 출고는 L20 중심</text>
+
+              <rect x="576" y="127" width="164" height="140" rx="6" fill="#F8FAFC" stroke="#D5DFE6" stroke-width="1.5"/>
+              <text x="658" y="150" fill="#183448" font-size="13" font-weight="800" text-anchor="middle">린나이</text>
+              <text x="588" y="174" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱 기본: RC620</text>
+              <text x="588" y="194" fill="#183448" font-size="11.5" font-weight="700">• 콘덴싱 AIoT: RUV 계열</text>
+              <text x="588" y="220" fill="#526474" font-size="10.5">※ 가스레인지·온수기 강세</text>
+              <text x="588" y="236" fill="#526474" font-size="10.5">※ 보일러는 주력 유도 권장</text>
+            </svg>
+          `,
+          visualCaption: "그림 2-1. 이지원 취급 4대 보일러 브랜드 계층 구조 및 등급별 대표 모델",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>브랜드</th>
+                  <th>취급 구분</th>
+                  <th>일반 저녹스</th>
+                  <th>콘덴싱 (기본 → 프리미엄)</th>
+                  <th>단종 및 주의사항</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>경동나비엔</strong></td>
+                  <td><span class="tag-core">주력</span></td>
+                  <td><strong>NGB</strong> 시리즈</td>
+                  <td><strong>NCB354</strong> (기본) → <strong>NCB553</strong> (고급) → <strong>NCB753</strong> (플래그십)</td>
+                  <td>앞자리 숫자(3→5→7)가 높을수록 프리미엄(AI·조절기 사양 상향)</td>
+                </tr>
+                <tr>
+                  <td><strong>대성쎌틱</strong></td>
+                  <td><span class="tag-core">주력</span></td>
+                  <td><strong>DIB</strong> (화이트 기본)</td>
+                  <td><strong>DS320</strong> (S라인 주력) / DS7·DOC (고급·유럽형)</td>
+                  <td><span class="tag-discontinued">단종</span> DNC, DQC, DMB, 스파 모델 판매 종료 (이미지 오매칭 주의)</td>
+                </tr>
+                <tr>
+                  <td><strong>귀뚜라미</strong></td>
+                  <td><span class="tag-sub">보조</span></td>
+                  <td><strong>트윈알파 ECO L11</strong></td>
+                  <td><strong>L20</strong> (순간식) / <strong>P10</strong> (저탕식)</td>
+                  <td>L10 단종 → L11 변경. 저탕식(P10)과 순간식(L20) 구조 구분 필수</td>
+                </tr>
+                <tr>
+                  <td><strong>린나이</strong></td>
+                  <td><span class="tag-sub">보조</span></td>
+                  <td>별도 취급 최소화</td>
+                  <td><strong>RC620</strong> / AIoT 고급형 (RUV 계열)</td>
+                  <td>고객이 특정 브랜드 고집하지 않으면 주력 브랜드(경동·대성)로 안내</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="verify-note">※ [검증 필요 항목] 대성쎌틱 신형 프리미엄 라인(DS5/DS7/DS9 및 DOC 정확 모델명)과 린나이 AIoT 모델명('RUV' 시리즈)은 제조사 최신 카탈로그 대조 검증이 필요합니다.</div>
+          `,
+          practices: [
+            { role: "스토어 운영", text: "스마트스토어에 남아 있는 대성쎌틱 단종 모델(DMB, DNC, 스파)은 품절/판매중지 처리하고, 신형 모델(DIB, DS320)의 썸네일과 상세 이미지가 올바르게 매칭되어 있는지 점검합니다." },
+            { role: "디자인 제작", text: "경동나비엔 NCB354 / NCB553 / NCB753 비교 배너 제작 시 스마트폰 등급(기본-플러스-울트라)처럼 직관적인 등급 차이를 시각화합니다." },
+            { role: "고객 상담", text: "브랜드 고민 중인 고객에게는 당사 대량 매입으로 단가와 설치 품질 관리가 유리한 경동나비엔 또는 대성쎌틱 모델을 우선 추천합니다." }
+          ],
+          checklist: [
+            "스마트스토어 내 대성쎌틱 단종 모델(DNC, DMB, 스파) 노출 여부를 점검했는가?",
+            "대성쎌틱 DIB 상품 이미지가 구형 DMB 이미지와 혼용되지 않았는가?",
+            "경동나비엔 콘덴싱 등급(354 < 553 < 753)을 정확히 숙지했는가?"
+          ],
+          summary: [
+            "당사 주력 브랜드는 경동나비엔(NGB/NCB)과 대성쎌틱(DIB/DS320)이며, 귀뚜라미와 린나이는 요청 시 대응하는 보조 브랜드입니다.",
+            "경동나비엔 콘덴싱은 NCB354(기본) → NCB553(고급) → NCB753(최고급) 순으로 등급이 올라갑니다.",
+            "대성쎌틱 구형 모델(DNC, DQC, DMB, 스파)은 모두 단종되었으므로 신규 상세페이지 작업 시 제외합니다."
+          ],
+          quiz: {
+            question: "Q2. 다음 중 현재 단종되어 신규 판매 및 상세페이지 제작 대상에서 제외해야 하는 대성쎌틱 모델 조합은?",
+            options: [
+              "DS320, DIB",
+              "DNC, DMB, 스파",
+              "NCB354, NCB553"
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 대성쎌틱의 DNC, DQC, DMB, 스파 모델은 단종되었으며, 현재는 콘덴싱 DS320과 일반 저녹스 DIB가 주력입니다."
+          }
+        },
+        {
+          id: "ch03",
+          num: "03",
+          title: "모델명 및 용량 표기 해석",
+          goal: "보일러 모델명 문자열(브랜드 약어 + 등급 + 열량 숫자 + 설치방식/버전 코드)을 해독하여, 고객의 주거 평수에 맞는 정확한 용량을 산출할 수 있습니다.",
+          terms: [
+            { name: "열량 표기 (kcal/h 축약)", desc: "모델명 중간의 두 자리 숫자(13, 16, 20, 25, 30, 35)는 시간당 발열량(13,000 ~ 35,000 kcal/h)을 의미합니다." },
+            { name: "평수 계산 공식 (× 2 법칙)", desc: "모델명의 용량 숫자에 2를 곱하면 권장 사용 평수가 산출됩니다. (예: 16 → 16 × 2 = 32평형 이하)" },
+            { name: "접미사 알파벳 (K / L / S / Q)", desc: "경동나비엔 기준 K는 개방식, L은 밀폐식(상향식)을 의미하며, 맨 끝의 Q는 신형 리뉴얼 버전을 뜻하는 구분 코드입니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 245" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="10" width="730" height="225" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <text x="380" y="36" fill="#183448" font-size="14" font-weight="800" text-anchor="middle">경동나비엔 모델명 문자열 해독 예시 : NCB 354 - 22 K Q</text>
+
+              <!-- Code Boxes -->
+              <rect x="55" y="55" width="110" height="54" rx="6" fill="#183448"/>
+              <text x="110" y="88" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">NCB</text>
+
+              <rect x="180" y="55" width="110" height="54" rx="6" fill="#396F86"/>
+              <text x="235" y="88" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">354</text>
+
+              <rect x="305" y="55" width="110" height="54" rx="6" fill="#E99542"/>
+              <text x="360" y="88" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">22</text>
+
+              <rect x="430" y="55" width="110" height="54" rx="6" fill="#2A7B5C"/>
+              <text x="485" y="88" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">K</text>
+
+              <rect x="555" y="55" width="110" height="54" rx="6" fill="#526474"/>
+              <text x="610" y="88" fill="#FFFFFF" font-size="20" font-weight="800" text-anchor="middle">Q</text>
+
+              <!-- Callout Lines -->
+              <line x1="110" y1="109" x2="110" y2="132" stroke="#183448" stroke-width="2"/>
+              <line x1="235" y1="109" x2="235" y2="132" stroke="#396F86" stroke-width="2"/>
+              <line x1="360" y1="109" x2="360" y2="132" stroke="#E99542" stroke-width="2"/>
+              <line x1="485" y1="109" x2="485" y2="132" stroke="#2A7B5C" stroke-width="2"/>
+              <line x1="610" y1="109" x2="610" y2="132" stroke="#526474" stroke-width="2"/>
+
+              <!-- Descriptions -->
+              <rect x="48" y="132" width="124" height="82" rx="5" fill="#F0F3F5"/>
+              <text x="110" y="152" fill="#183448" font-size="11.5" font-weight="700" text-anchor="middle">제품군 구분</text>
+              <text x="110" y="170" fill="#526474" font-size="10.5" text-anchor="middle">NCB: 콘덴싱</text>
+              <text x="110" y="186" fill="#526474" font-size="10.5" text-anchor="middle">NGB: 일반 저녹스</text>
+
+              <rect x="178" y="132" width="114" height="82" rx="5" fill="#F0F3F5"/>
+              <text x="235" y="152" fill="#396F86" font-size="11.5" font-weight="700" text-anchor="middle">시리즈 등급</text>
+              <text x="235" y="170" fill="#526474" font-size="10.5" text-anchor="middle">354: 기본형</text>
+              <text x="235" y="186" fill="#526474" font-size="10.5" text-anchor="middle">553/753: 고급형</text>
+
+              <rect x="298" y="132" width="124" height="82" rx="5" fill="#FDF3E8"/>
+              <text x="360" y="152" fill="#B45D0E" font-size="11.5" font-weight="700" text-anchor="middle">난방/온수 용량</text>
+              <text x="360" y="170" fill="#183448" font-size="10.5" text-anchor="middle">22,000 kcal/h</text>
+              <text x="360" y="186" fill="#B45D0E" font-size="10.5" font-weight="700" text-anchor="middle">→ 약 44평 이하</text>
+
+              <rect x="428" y="132" width="114" height="82" rx="5" fill="#E8F5EF"/>
+              <text x="485" y="152" fill="#1D5B43" font-size="11.5" font-weight="700" text-anchor="middle">배관 순환 방식</text>
+              <text x="485" y="170" fill="#183448" font-size="10.5" text-anchor="middle">K: 개방식(하향)</text>
+              <text x="485" y="186" fill="#183448" font-size="10.5" text-anchor="middle">L: 밀폐식(상향)</text>
+
+              <rect x="548" y="132" width="124" height="82" rx="5" fill="#F0F3F5"/>
+              <text x="610" y="152" fill="#526474" font-size="11.5" font-weight="700" text-anchor="middle">버전 식별자</text>
+              <text x="610" y="170" fill="#526474" font-size="10.5" text-anchor="middle">구형 353-22K에서</text>
+              <text x="610" y="186" fill="#526474" font-size="10.5" text-anchor="middle">리뉴얼된 신모델</text>
+            </svg>
+          `,
+          visualCaption: "그림 3-1. 보일러 모델명(NCB354-22KQ) 구조 분해 및 코드별 의미",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>용량 표기 숫자</th>
+                  <th>실제 발열량 (kcal/h)</th>
+                  <th>권장 주거 면적 (숫자 × 2)</th>
+                  <th>주요 설치 주거 유형</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>13</strong> (13K / 13S)</td>
+                  <td>13,000 kcal/h</td>
+                  <td><strong>20평형대 이하</strong> (약 26평 이하)</td>
+                  <td>원룸, 오피스텔, 소형 투룸</td>
+                </tr>
+                <tr>
+                  <td><strong>16</strong> (16K / 16S)</td>
+                  <td>16,000 kcal/h</td>
+                  <td><strong>30평형대 이하</strong> (약 32평 이하)</td>
+                  <td>표준 24~32평형 아파트 및 빌라</td>
+                </tr>
+                <tr>
+                  <td><strong>20 / 22</strong></td>
+                  <td>20,000 ~ 22,000 kcal/h</td>
+                  <td><strong>40평형대 이하</strong> (약 40~44평)</td>
+                  <td>중대형 아파트 (34~44평)</td>
+                </tr>
+                <tr>
+                  <td><strong>25 / 27</strong></td>
+                  <td>25,000 ~ 27,000 kcal/h</td>
+                  <td><strong>50평형대 이하</strong> (약 50~54평)</td>
+                  <td>대형 아파트, 복층 구조</td>
+                </tr>
+                <tr>
+                  <td><strong>30</strong></td>
+                  <td>30,000 kcal/h</td>
+                  <td><strong>60평형대 이하</strong> (약 60평)</td>
+                  <td>대형 평수, 단독주택</td>
+                </tr>
+                <tr>
+                  <td><strong>35</strong></td>
+                  <td>35,000 kcal/h</td>
+                  <td><strong>70평형대 이하</strong> (약 70평)</td>
+                  <td>대형 단독주택, 상업 공간 일부</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="verify-note">※ [브랜드별 용량 뒤 알파벳 차이] 경동나비엔은 배관 방식에 따라 <strong>K(개방식) / L(밀폐식)</strong>을 구분 표기하며, 대성쎌틱은 제품군에 따라 <strong>S</strong> 등이 붙으므로 제조사 공식 스펙표의 표기 그대로 등록해야 합니다.</div>
+          `,
+          practices: [
+            { role: "상품 등록", text: "스마트스토어 옵션명 등록 시 임의로 알파벳을 변경하지 말고, 제조사 박스 및 공식 사양표에 적힌 그대로(예: 16K, 22KQ, 16S) 입력합니다." },
+            { role: "고객 상담", text: "고객이 주거 평수(공급면적 기준)만 알려줄 경우 '평수 ÷ 2' 역산 공식을 활용해 적합한 용량 옵션을 즉시 안내합니다. (예: 33평 아파트 → 16K 또는 20K 권장)" },
+            { role: "상세페이지", text: "옵션 선택 가이드 영역에 '용량 숫자 × 2 = 권장 평수' 표를 배치해 고객의 오주문을 예방합니다." }
+          ],
+          checklist: [
+            "용량 숫자(13, 16, 20, 25, 30, 35)에 ×2를 곱한 권장 평수 안내가 정확한가?",
+            "경동나비엔 모델명에서 K(개방식)와 L(밀폐식) 옵션을 혼동하지 않고 분리 등록했는가?",
+            "제조사 공식 모델명 접미사(Q 등)를 임의로 누락하지 않았는가?"
+          ],
+          summary: [
+            "모델명 중간 숫자는 시간당 발열량(13 = 13,000 kcal/h)을 뜻하며, 숫자에 2를 곱하면 권장 사용 평수가 됩니다.",
+            "경동나비엔 모델명 끝의 K는 개방식, L은 밀폐식(상향식)을 의미하며, Q는 리뉴얼 신버전 식별 코드입니다.",
+            "상품 등록 시 브랜드별 고유 접미사(경동 K/L, 대성 S)를 제조사 기준대로 정확히 표기해야 합니다."
+          ],
+          quiz: {
+            question: "Q3. 42평형 아파트에 거주하는 고객에게 추천해야 할 가장 적절한 보일러 용량 표기는 무엇입니까?",
+            options: [
+              "13K (13,000 kcal/h)",
+              "16K (16,000 kcal/h)",
+              "20K ~ 22KQ (20,000~22,000 kcal/h)"
+            ],
+            answer: 2,
+            explanation: "정답은 3번입니다. 권장 평수 계산 공식(용량 숫자 × 2)에 따라 20~22 모델이 약 40~44평형 이하 주거 공간에 적합합니다."
+          }
+        },
+        {
+          id: "ch04",
+          num: "04",
+          title: "설치 환경 및 설치 방식",
+          goal: "일반 가정의 개방식(하향식) 배관과 특수 현장의 밀폐식(상향식) 배관 구조 차이를 이해하고, 질소 탱크 및 압력 게이지 유무에 따른 제품 선택 기준을 설명할 수 있습니다.",
+          terms: [
+            { name: "개방식 보일러 (하향식 · K모델)", desc: "보일러 본체보다 난방 배관이 아래쪽(바닥)으로 내려가 순환하는 표준 방식으로, 물탱크가 개방형 구조입니다." },
+            { name: "밀폐식 보일러 (상향식 · L모델)", desc: "난방 배관이 보일러보다 위쪽(천장 등)으로 올라가거나 다층 구조를 순환해야 할 때 사용하는 가압형 보일러입니다." },
+            { name: "질소 탱크(팽창탱크) & 압력 게이지", desc: "밀폐식 보일러 내부에 탑재된 핵심 부품으로, 질소 압력으로 난방수를 강하게 밀어 올려 상향 배관 순환을 가능하게 합니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 255" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left: 개방식 (하향식) -->
+              <rect x="15" y="10" width="350" height="235" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <rect x="15" y="10" width="350" height="34" rx="8" fill="#396F86"/>
+              <text x="190" y="32" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">A. 개방식 / 하향식 (경동 K모델 · 일반 가정 표준)</text>
+
+              <!-- Wall & Boiler -->
+              <rect x="50" y="65" width="65" height="90" rx="5" fill="#F0F3F5" stroke="#183448" stroke-width="2"/>
+              <text x="82" y="108" fill="#183448" font-size="11.5" font-weight="700" text-anchor="middle">보일러</text>
+              <text x="82" y="124" fill="#526474" font-size="10" text-anchor="middle">(개방 물탱크)</text>
+
+              <!-- Floor Line -->
+              <line x1="35" y1="185" x2="345" y2="185" stroke="#94AEC0" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="315" y="178" fill="#526474" font-size="10.5">바닥면</text>
+
+              <!-- Downward Pipe -->
+              <path d="M82 155 L82 198 L280 198" stroke="#E99542" stroke-width="3.5" fill="none"/>
+              <rect x="145" y="188" width="90" height="20" rx="3" fill="#FDF3E8" stroke="#E99542"/>
+              <text x="190" y="202" fill="#B45D0E" font-size="10.5" font-weight="700" text-anchor="middle">바닥 배관(하향)</text>
+              <text x="190" y="230" fill="#526474" font-size="11" text-anchor="middle">• 상향 배관 설치 시 순환 압력 부족으로 고장 발생</text>
+
+              <!-- Right: 밀폐식 (상향식) -->
+              <rect x="395" y="10" width="350" height="235" rx="8" fill="#FFFFFF" stroke="#183448" stroke-width="1.5"/>
+              <rect x="395" y="10" width="350" height="34" rx="8" fill="#183448"/>
+              <text x="570" y="32" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">B. 밀폐식 / 상향식 (경동 L모델 · 특수/복층 현장)</text>
+
+              <!-- Boiler with Pressure -->
+              <rect x="430" y="85" width="75" height="90" rx="5" fill="#E6EFF4" stroke="#183448" stroke-width="2"/>
+              <text x="467" y="118" fill="#183448" font-size="11.5" font-weight="700" text-anchor="middle">보일러</text>
+              <text x="467" y="134" fill="#396F86" font-size="10" font-weight="700" text-anchor="middle">질소 탱크</text>
+              <text x="467" y="148" fill="#396F86" font-size="10" font-weight="700" text-anchor="middle">압력 게이지</text>
+
+              <!-- Upward Pipe -->
+              <path d="M467 85 L467 60 L680 60 L680 185" stroke="#2A7B5C" stroke-width="3.5" fill="none"/>
+              <rect x="520" y="50" width="110" height="20" rx="3" fill="#E8F5EF" stroke="#2A7B5C"/>
+              <text x="575" y="64" fill="#1D5B43" font-size="10.5" font-weight="700" text-anchor="middle">천장/상향 배관 순환</text>
+
+              <line x1="415" y1="185" x2="725" y2="185" stroke="#94AEC0" stroke-width="2" stroke-dasharray="4 3"/>
+              <text x="570" y="212" fill="#183448" font-size="11" font-weight="700" text-anchor="middle">• 강한 순환 압력 (일반 하향식 현장에도 설치 가능)</text>
+              <text x="570" y="230" fill="#526474" font-size="11" text-anchor="middle">• 본체 내구성과 수명이 우수하나 제품가·설치비 고가</text>
+            </svg>
+          `,
+          visualCaption: "그림 4-1. 배관 위치(하향식 vs 상향식)에 따른 개방식·밀폐식 보일러 단면 모식도",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>비교 기준</th>
+                  <th>개방식 (하향식 · K모델)</th>
+                  <th>밀폐식 (상향식 · L모델)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>배관 구조</strong></td>
+                  <td>보일러 아래 바닥으로 배관이 매립된 일반 구조</td>
+                  <td>배관이 보일러 위(천장)로 올라가거나 1·2층 복층 구조</td>
+                </tr>
+                <tr>
+                  <td><strong>핵심 내부 장치</strong></td>
+                  <td>개방형 물탱크 (대기압 순환)</td>
+                  <td>밀폐형 물탱크 + <strong>질소 탱크 + 압력 게이지</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>호환 가능 여부</strong></td>
+                  <td>하향식 배관 전용 (상향식 현장 설치 불가)</td>
+                  <td><strong>상향식·하향식 모두 설치 가능</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>가격 및 수명</strong></td>
+                  <td>표준 가격 (일반 가정 90% 이상 해당)</td>
+                  <td>제품가·설치비 높음 / 보일러 무리가 적어 수명 유리</td>
+                </tr>
+              </tbody>
+            </table>
+          `,
+          practices: [
+            { role: "고객 상담", text: "지하실 설치, 천장 배관, 1·2층 통합 난방 현장은 반드시 '밀폐식(L모델)'으로 견적을 산출해야 합니다. 일반 개방식(K)을 설치하면 순환 불량으로 잦은 고장이 발생합니다." },
+            { role: "상품 등록", text: "밀폐식(LQ) 상품 옵션은 개방식(KQ) 대비 추가 금액이 발생하므로 옵션 가격 차등을 정확히 반영합니다." },
+            { role: "상담 응대", text: "일반 아파트 고객이 내구성을 위해 밀폐식 설치를 원할 경우 기술적으로 설치 가능함을 안내하되, 비용 차이를 명확히 고지합니다." }
+          ],
+          checklist: [
+            "상향 배관(천장 배관·지하층·복층) 현장에 밀폐식(L모델)을 안내했는가?",
+            "개방식(K)과 밀폐식(L)의 옵션 가격 차등이 스토어에 정상 반영되었는가?",
+            "밀폐식 보일러의 핵심 차이점(질소 탱크·압력 게이지 탑재)을 설명할 수 있는가?"
+          ],
+          summary: [
+            "일반 가정처럼 배관이 바닥으로 내려가는 구조는 개방식(하향식, K모델)을 사용합니다.",
+            "배관이 위로 올라가는 상향식 현장은 질소 탱크와 압력 게이지가 달린 밀폐식(L모델)을 반드시 사용해야 합니다.",
+            "밀폐식은 일반 하향식 가정에도 설치할 수 있어 수명에 유리하지만, 가격과 설치비가 더 비쌉니다."
+          ],
+          quiz: {
+            question: "Q4. 보일러실이 지하에 있어 난방 배관이 천장(위쪽)을 타고 올라가는 현장에 개방식(K모델) 보일러를 설치했을 때 발생하는 문제는?",
+            options: [
+              "응축수가 너무 많이 발생해 연통이 막힌다.",
+              "물을 위로 밀어 올리는 압력이 부족해 난방 순환이 안 되고 고장이 발생한다.",
+              "온수 온도가 너무 뜨거워져 화상 위험이 생긴다."
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 개방식은 대기압 구조로 상향 배관 순환 압력이 부족하므로, 질소 탱크와 압력 게이지가 탑재된 밀폐식(L모델)을 설치해야 합니다."
+          }
+        },
+        {
+          id: "ch05",
+          num: "05",
+          title: "온수 공급 방식",
+          goal: "순간식 보일러와 저탕식 보일러의 온수 가열 메커니즘 및 장단점을 비교하고, 귀뚜라미 콘덴싱(L20 vs P10)의 핵심 차이를 구분할 수 있습니다.",
+          terms: [
+            { name: "순간식 보일러 (직수 가열형)", desc: "온수 수도꼭지를 틀 때 물이 열교환기를 통과하며 실시간으로 데워지는 방식입니다. 경동나비엔, 대성쎌틱 전 모델과 귀뚜라미 L20이 해당합니다." },
+            { name: "저탕식 보일러 (온수 저장형)", desc: "보일러 내부의 온수 탱크에 물을 미리 데워 저장해 두었다가 공급하는 방식입니다. 귀뚜라미 콘덴싱 P10 모델이 대표적입니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <!-- Left: 순간식 -->
+              <rect x="15" y="10" width="350" height="210" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <rect x="15" y="10" width="350" height="34" rx="8" fill="#183448"/>
+              <text x="190" y="32" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">A. 순간식 (경동 · 대성 전체 / 귀뚜라미 L20)</text>
+
+              <rect x="35" y="65" width="75" height="44" rx="5" fill="#E6EFF4" stroke="#396F86"/>
+              <text x="72" y="91" fill="#183448" font-size="11.5" font-weight="700" text-anchor="middle">냉수 유입</text>
+              <line x1="110" y1="87" x2="145" y2="87" stroke="#396F86" stroke-width="2"/>
+              <rect x="148" y="65" width="95" height="44" rx="5" fill="#FDF3E8" stroke="#E99542"/>
+              <text x="195" y="91" fill="#B45D0E" font-size="11.5" font-weight="700" text-anchor="middle">실시간 급속가열</text>
+              <line x1="243" y1="87" x2="275" y2="87" stroke="#E99542" stroke-width="2"/>
+              <rect x="278" y="65" width="70" height="44" rx="5" fill="#FCEEEE" stroke="#C84B4B"/>
+              <text x="313" y="91" fill="#8E2E2E" font-size="11.5" font-weight="700" text-anchor="middle">온수 출수</text>
+
+              <text x="35" y="138" fill="#2A7B5C" font-size="11.5" font-weight="700">✓ 장점: 온수가 끊기지 않고 연속 사용 가능</text>
+              <text x="35" y="160" fill="#C84B4B" font-size="11.5" font-weight="700">✕ 단점: 초기 출수 시 배관 냉수가 빠질 때까지 대기 필요</text>
+              <text x="35" y="185" fill="#526474" font-size="11">• 당사 출고 기준: 귀뚜라미 콘덴싱 기본 출고는 L20 기준</text>
+
+              <!-- Right: 저탕식 -->
+              <rect x="395" y="10" width="350" height="210" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <rect x="395" y="10" width="350" height="34" rx="8" fill="#396F86"/>
+              <text x="570" y="32" fill="#FFFFFF" font-size="13" font-weight="700" text-anchor="middle">B. 저탕식 (귀뚜라미 콘덴싱 P10)</text>
+
+              <rect x="425" y="65" width="130" height="44" rx="5" fill="#FDF3E8" stroke="#E99542"/>
+              <text x="490" y="85" fill="#B45D0E" font-size="11.5" font-weight="700" text-anchor="middle">내부 온수 탱크 저장</text>
+              <text x="490" y="100" fill="#526474" font-size="10" text-anchor="middle">(미리 데워 보온 유지)</text>
+              <line x1="555" y1="87" x2="605" y2="87" stroke="#E99542" stroke-width="2"/>
+              <rect x="608" y="65" width="105" height="44" rx="5" fill="#FCEEEE" stroke="#C84B4B"/>
+              <text x="660" y="91" fill="#8E2E2E" font-size="11.5" font-weight="700" text-anchor="middle">즉시 온수 공급</text>
+
+              <text x="415" y="138" fill="#2A7B5C" font-size="11.5" font-weight="700">✓ 장점: 수도꼭지를 열자마자 따뜻한 물이 빠르게 나옴</text>
+              <text x="415" y="160" fill="#C84B4B" font-size="11.5" font-weight="700">✕ 단점: 저장된 온수를 모두 쓰면 재가열 시간 동안 냉수 출수</text>
+              <text x="415" y="185" fill="#526474" font-size="11">• 비고: 고객이 P10 모델을 별도 요청할 경우 스펙 구분 안내</text>
+            </svg>
+          `,
+          visualCaption: "그림 5-1. 순간식(경동·대성·귀뚜라미 L20)과 저탕식(귀뚜라미 P10) 온수 공급 구조 비교",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>구분</th>
+                  <th>순간식 보일러</th>
+                  <th>저탕식 보일러</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>해당 모델</strong></td>
+                  <td>경동나비엔 전 모델, 대성쎌틱 전 모델, 귀뚜라미 <strong>L20</strong></td>
+                  <td>귀뚜라미 <strong>P10</strong> (거꾸로 NEW 콘덴싱)</td>
+                </tr>
+                <tr>
+                  <td><strong>초기 온수 속도</strong></td>
+                  <td>배관 내 냉수가 빠지는 초기 대기 시간 발생</td>
+                  <td>미리 데운 물이 있어 초기 출수 빠름</td>
+                </tr>
+                <tr>
+                  <td><strong>연속 온수 사용</strong></td>
+                  <td>가스 공급 시 온수량 제한 없이 연속 사용 가능</td>
+                  <td>탱크 용량 소진 시 재가열 시간 필요</td>
+                </tr>
+                <tr>
+                  <td><strong>당사 운영 기준</strong></td>
+                  <td>귀뚜라미 콘덴싱 기본 취급 모델(L20)</td>
+                  <td>P10 등록·상담 시 저탕식 특성 명확 표기</td>
+                </tr>
+              </tbody>
+            </table>
+          `,
+          practices: [
+            { role: "상품 등록", text: "귀뚜라미 P10 모델을 등록할 때는 반드시 '저탕식 온수 공급' 방식을 명시해 순간식(L20)과 혼동되지 않게 합니다." },
+            { role: "고객 상담", text: "'보일러를 틀었는데 따뜻한 물이 바로 안 나오고 몇 초 걸린다'는 문의에는 순간식 보일러의 정상적인 배관 순환 특성임을 친절히 안내합니다." }
+          ],
+          checklist: [
+            "귀뚜라미 L20(순간식)과 P10(저탕식)의 구조적 차이를 구분할 수 있는가?",
+            "순간식 보일러의 초기 온수 대기 현상에 대한 고객 응대 논리를 숙지했는가?"
+          ],
+          summary: [
+            "경동나비엔과 대성쎌틱은 모두 물을 실시간으로 데우는 '순간식' 보일러입니다.",
+            "귀뚜라미 콘덴싱은 순간식(L20)과 온수를 미리 저장하는 저탕식(P10) 두 가지로 나뉩니다.",
+            "저탕식은 초기 온수가 빠르지만 저장량 소진 시 재가열 시간이 필요하며, 순간식은 초기 대기가 있으나 연속 사용이 가능합니다."
+          ],
+          quiz: {
+            question: "Q5. 귀뚜라미 콘덴싱 모델 중 내부 탱크에 온수를 미리 데워 저장했다가 공급하는 '저탕식' 모델은 무엇입니까?",
+            options: [
+              "L20",
+              "P10",
+              "트윈알파 ECO L11"
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 귀뚜라미 콘덴싱 중 P10이 저탕식 보일러이며, L20은 순간식 보일러, 트윈알파 ECO L11은 일반 저녹스 보일러입니다."
+          }
+        },
+        {
+          id: "ch06",
+          num: "06",
+          title: "조절기(룸콘) 및 IoT·각방 제어 시스템",
+          goal: "브랜드별 실내 온도조절기(룸콘)의 기본 제공 여부, Wi-Fi/AI 원격제어 기능의 실제 의미, 그리고 다중 구역 난방을 위한 각방 제어 시스템의 견적 구조를 이해합니다.",
+          terms: [
+            { name: "실내 온도조절기 (룸콘)", desc: "거실 벽면에 부착해 난방·온수 온도를 제어하는 컨트롤러입니다. 브랜드와 모델 등급에 따라 기본 동봉 모델이 다릅니다." },
+            { name: "IoT / AI 조절기 기능", desc: "스마트폰 앱 연동 원격 전원 제어(귀가 전 난방 가동) 및 Wi-Fi를 통한 제조사 펌웨어 자동 업데이트 기능을 지원합니다." },
+            { name: "각방 제어 시스템", desc: "방마다 개별 온도조절기와 분배기 구동기·제어 상자를 설치해 각 방의 난방을 독립 제어하는 시스템입니다. 1·2층 복층 구조는 메인+서브 제어 상자 2개가 필요합니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 235" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="10" width="730" height="215" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <text x="380" y="36" fill="#183448" font-size="13.5" font-weight="800" text-anchor="middle">각방 제어 시스템 구성도 (일반 단층 vs 1·2층 복층 현장)</text>
+
+              <!-- Left: 단층 각방 -->
+              <rect x="35" y="55" width="320" height="150" rx="6" fill="#F8FAFC" stroke="#396F86" stroke-width="1.5"/>
+              <text x="195" y="78" fill="#183448" font-size="12.5" font-weight="700" text-anchor="middle">표준 단층 각방 세트 (예: 방 4개 기준)</text>
+              
+              <rect x="55" y="95" width="90" height="42" rx="4" fill="#183448"/>
+              <text x="100" y="120" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">메인 제어 상자 (1개)</text>
+
+              <line x1="145" y1="116" x2="185" y2="116" stroke="#E99542" stroke-width="2"/>
+
+              <rect x="188" y="95" width="145" height="42" rx="4" fill="#FDF3E8" stroke="#E99542"/>
+              <text x="260" y="114" fill="#B45D0E" font-size="11" font-weight="700" text-anchor="middle">방별 조절기 4개 + 분배기</text>
+              <text x="260" y="129" fill="#526474" font-size="10" text-anchor="middle">(구동기 4구 연동)</text>
+
+              <text x="55" y="165" fill="#526474" font-size="11">• 기존 각방 시스템이 설치된 아파트 교체 시 세트 적용</text>
+              <text x="55" y="183" fill="#526474" font-size="11">• 분배기 구수(방 개수)에 맞춰 세트 규격 선택</text>
+
+              <!-- Right: 1·2층 복층 각방 -->
+              <rect x="395" y="55" width="330" height="150" rx="6" fill="#FDF3E8" stroke="#E99542" stroke-width="1.5"/>
+              <text x="560" y="78" fill="#B45D0E" font-size="12.5" font-weight="700" text-anchor="middle">1·2층 복층 현장 (현장 확인 및 추가 견적 필수)</text>
+
+              <rect x="415" y="95" width="130" height="42" rx="4" fill="#183448"/>
+              <text x="480" y="114" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">1층 메인 제어 상자</text>
+              <text x="480" y="128" fill="#A6BCCB" font-size="9.5" text-anchor="middle">(1층 분배기 제어)</text>
+
+              <line x1="545" y1="116" x2="575" y2="116" stroke="#183448" stroke-width="2"/>
+
+              <rect x="578" y="95" width="130" height="42" rx="4" fill="#396F86"/>
+              <text x="643" y="114" fill="#FFFFFF" font-size="11" font-weight="700" text-anchor="middle">2층 서브 제어 상자</text>
+              <text x="643" y="128" fill="#E6EFF4" font-size="9.5" text-anchor="middle">(2층 분배기 연동)</text>
+
+              <text x="415" y="165" fill="#183448" font-size="11" font-weight="700">• 단순 온라인 자동 결제 불가 → 반드시 전문 상담 연결</text>
+              <text x="415" y="183" fill="#526474" font-size="11">• 분배기 2개소 이상 시 메인+서브 제어기 및 배선 추가비 발생</text>
+            </svg>
+          `,
+          visualCaption: "그림 6-1. 단층 각방 제어 세트와 1·2층 복층 현장의 메인·서브 제어 상자 구성",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>브랜드</th>
+                  <th>기본 조절기 구성</th>
+                  <th>IoT / AI 조절기 호환성 및 특징</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>경동나비엔</strong></td>
+                  <td>• NCB354: 일반 기본 조절기 동봉<br>• <strong>NCB553 / NCB753</strong>: AIoT 조절기 기본 탑재</td>
+                  <td>• Wi-Fi 원격 제어 및 펌웨어 자동 업데이트 지원<br>• 별도 IoT 조절기(구형 NR-60DS 등) 추가 구매 시 보일러 본체 호환 모델 확인 필수</td>
+                </tr>
+                <tr>
+                  <td><strong>대성쎌틱</strong></td>
+                  <td>• DIB(일반) 및 DS320(콘덴싱) 모두 <strong>GCR-11</strong> 공용 조절기 탑재 (※ 최종 사양 재확인 권장)</td>
+                  <td>• 대성쎌틱 전용 Wi-Fi 각방/단독 조절기 별도 존재하나 당사 주력 판매 옵션은 아님</td>
+                </tr>
+                <tr>
+                  <td><strong>귀뚜라미 · 린나이</strong></td>
+                  <td>• 모델별 기본 룸콘 동봉 (각방 세트는 방 개수별 별도 구성)</td>
+                  <td>• 린나이 RUV 계열 AIoT 모델 지원 (타 브랜드 조절기와 교차 호환 불가)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="verify-note">※ [검증 필요 항목] ① 경동나비엔 별매 IoT 조절기 현행 모델명(녹취 내 '60DS' 표기 → NR-60DS 단종 및 최신 NWR 계열 대체 여부) ② 대성쎌틱 DS320·DIB의 GCR-11 조절기 전 모델 공용 동봉 여부는 출고 박스 사양표로 재확인이 필요합니다.</div>
+          `,
+          practices: [
+            { role: "스토어 운영", text: "경동나비엔 별매 IoT 조절기 옵션 상품은 모든 보일러에 장착되는 범용 부품이 아니므로, 호환 가능한 경동나비엔 모델명을 상세페이지에 명확히 고지하고 임의 삭제하지 않습니다." },
+            { role: "고객 상담", text: "'AI 보일러면 음성 대화가 되나요?'라고 묻는 고객에게는 음성 비서가 아니라 '스마트폰 원격 제어 및 Wi-Fi 자동 펌웨어 업데이트' 기능임을 정확히 안내합니다." },
+            { role: "견적 안내", text: "1·2층 주택이나 분배기가 2개 이상인 현장의 각방 제어 문의는 즉시 온라인 결제하지 않도록 안내하고, 상담 담당자(주세진님 등)에게 연결합니다." }
+          ],
+          checklist: [
+            "별매 IoT 조절기 상품 페이지에 '경동나비엔 호환 모델 전용' 안내를 명시했는가?",
+            "NCB553·NCB753 모델은 기본 조절기 자체가 AIoT 사양임을 구분했는가?",
+            "1·2층 복층 각방 제어 문의 시 추가 제어 상자(메인+서브) 상담 연결 프로세스를 숙지했는가?"
+          ],
+          summary: [
+            "조절기(룸콘)는 동일 브랜드의 호환 모델끼리만 연동되며 타사 제품과 호환되지 않습니다.",
+            "경동나비엔 NCB553·753은 AIoT 조절기가 기본 포함되며, 스마트폰 원격 제어와 Wi-Fi 펌웨어 자동 업데이트를 지원합니다.",
+            "각방 제어 시스템은 방 개수별 세트로 구성되며, 1·2층 복층 현장은 메인+서브 제어 상자 2개가 필요하므로 별도 견적 상담이 필수입니다."
+          ],
+          quiz: {
+            question: "Q6. 2층 단독주택 고객이 1층과 2층 모두 각방 제어 시스템을 설치하고자 할 때 올바른 응대 방법은?",
+            options: [
+              "일반 각방 세트 1개를 구매해 1층과 2층 배관을 연결하면 된다고 안내한다.",
+              "분배기가 1·2층에 각각 있으므로 메인 제어 상자와 서브 제어 상자 구성이 필요해 전문 상담을 연결한다.",
+              "타사 저렴한 Wi-Fi 조절기를 사서 직접 연결하도록 안내한다."
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 1·2층 복층 구조는 분배기가 2개 이상 설치된 경우가 많아 1층 메인 제어 상자와 2층 서브 제어 상자 구성 및 추가 견적 산출이 필요합니다."
+          }
+        },
+        {
+          id: "ch07",
+          num: "07",
+          title: "유통 및 판매 구조",
+          goal: "본사 직영몰과 당사(유통 대리점)의 단가 구조 차이를 이해하고, 성수기(동절기) 아침 물류 발주 시스템 및 사내 법인·개인 사업자 채널 운영 구조를 파악할 수 있습니다.",
+          terms: [
+            { name: "유통 대리점 단가 구조", desc: "제조사 본사 홈페이지 가격은 렌탈·구독 기준의 '예상 소비자가(상한 기준)'이며, 당사는 대량 물량 매입을 통해 할인가로 공급받는 유통 대리점이므로 합리적인 설치 단가 제공이 가능합니다." },
+            { name: "오전 7시 물류 발주 (전산 오픈)", desc: "제조사 물류 전산은 매일 오전 7시에 오픈되며 당일 오전 10시 마감됩니다. 동절기 성수기에는 07:00 정각에 선착순 재고 확보(일명 티켓팅)가 필수적입니다." },
+            { name: "사내 사업자 채널 이원화", desc: "현재 보일러 사업은 '이지원(EASY ONE)'과 '그린에너시스(개인사업자, 김해 동부 대리점)' 두 축을 중심으로 운영되며, 기존 '올바로(법인)' 보일러 채널은 그린에너시스로 이관·정리 중입니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 265" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="10" width="730" height="245" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <text x="380" y="35" fill="#183448" font-size="13.5" font-weight="800" text-anchor="middle">당사 보일러 유통 · 물류 · 판매 채널 플로우차트</text>
+
+              <!-- Step 1: 제조사 본사 -->
+              <rect x="35" y="60" width="165" height="75" rx="6" fill="#183448"/>
+              <text x="117" y="88" fill="#FFFFFF" font-size="12.5" font-weight="700" text-anchor="middle">1. 제조사 본사 물류</text>
+              <text x="117" y="107" fill="#E99542" font-size="11" font-weight="700" text-anchor="middle">07:00 전산 오픈</text>
+              <text x="117" y="123" fill="#A6BCCB" font-size="10" text-anchor="middle">(10:00 당일 발주 마감)</text>
+
+              <line x1="200" y1="97" x2="235" y2="97" stroke="#396F86" stroke-width="2.5"/>
+
+              <!-- Step 2: 대량 도매 매입 -->
+              <rect x="238" y="60" width="175" height="75" rx="6" fill="#396F86"/>
+              <text x="325" y="88" fill="#FFFFFF" font-size="12.5" font-weight="700" text-anchor="middle">2. 유통 대리점 대량 매입</text>
+              <text x="325" y="107" fill="#FFFFFF" font-size="11" text-anchor="middle">도매 단가 할인 확보</text>
+              <text x="325" y="123" fill="#E6EFF4" font-size="10" text-anchor="middle">(본사 예상가 대비 가격 우위)</text>
+
+              <line x1="413" y1="97" x2="448" y2="97" stroke="#396F86" stroke-width="2.5"/>
+
+              <!-- Step 3: 주력 판매 채널 -->
+              <rect x="451" y="52" width="275" height="92" rx="6" fill="#FDF3E8" stroke="#E99542" stroke-width="1.5"/>
+              <text x="588" y="74" fill="#B45D0E" font-size="12" font-weight="800" text-anchor="middle">3. 주력 판매 채널 (이원화 운영)</text>
+              <text x="466" y="95" fill="#183448" font-size="11" font-weight="700">① 이지원 (EASY ONE) : 독립 사업자 주력</text>
+              <text x="466" y="114" fill="#183448" font-size="11" font-weight="700">② 그린에너시스 : 김해 동부 대리점 (개인)</text>
+              <text x="466" y="132" fill="#526474" font-size="10">※ 기존 '올바로(법인)' 보일러 판매는 그린에너시스로 이관</text>
+
+              <!-- Bottom Note: 고객 설치 -->
+              <rect x="35" y="162" width="690" height="75" rx="6" fill="#F0F3F5" stroke="#D5DFE6"/>
+              <text x="52" y="185" fill="#183448" font-size="12" font-weight="700">4. 전담 기사 관리 및 현장 설치 완료</text>
+              <text x="52" y="205" fill="#526474" font-size="11.5">• 일반 소비자 가격 메리트 + 전담 설치 기사 맨투맨 품질 관리</text>
+              <text x="52" y="223" fill="#C84B4B" font-size="11" font-weight="700">• 주의: 동절기 성수기에는 본사 공장 재고 소진 시 출고 지연 가능 → 상담 시 재고·일정 사전 확인 필수</text>
+            </svg>
+          `,
+          visualCaption: "그림 7-1. 제조사 발주부터 유통 대리점 매입 및 이지원·그린에너시스 판매 채널 구조",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>사업자 / 브랜드명</th>
+                  <th>구분 및 위치</th>
+                  <th>대표자 (사내 관리 기준)</th>
+                  <th>운영 방향 및 비고</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>이지원 (EASY ONE)</strong></td>
+                  <td>별개 개인사업자 (주력)</td>
+                  <td>김세현 대표</td>
+                  <td>당사 핵심 보일러 판매 브랜드 (키 비주얼 및 마케팅 집중)</td>
+                </tr>
+                <tr>
+                  <td><strong>그린에너시스</strong></td>
+                  <td>개인사업자 (경남 김해시 가락로 33 / 김해 동부 대리점)</td>
+                  <td>김병구 대표</td>
+                  <td>경동나비엔 김해 동부 대리점. 기존 올바로 보일러 운영 이관 대상</td>
+                </tr>
+                <tr>
+                  <td><strong>올바로</strong></td>
+                  <td>법인사업자</td>
+                  <td>이승욱 대표</td>
+                  <td>보일러 판매 채널은 그린에너시스로 통합 정리 중 (기타 커머스 운영)</td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="verify-note">※ [확인 필요 항목] '그린에너시스닷컴' 등 기존 플레이스에 연결된 미작동 외부 도메인 연결 해제 여부는 대표자 확인 후 정리합니다.</div>
+          `,
+          practices: [
+            { role: "고객 상담", text: "고객이 '경동나비엔 공식 홈페이지 가격과 왜 다른가요?'라고 문의하면, 본사 공홈은 구독·렌탈 기준 예상가이며 당사는 대량 매입 유통 대리점으로 합리적인 일시불 설치가를 제공한다고 설명합니다." },
+            { role: "운영·상담", text: "겨울철 성수기에는 오전 7시 본사 전산 오픈 직후 물량이 조기 품절될 수 있으므로, 당일/익일 설치 약속 전 물류 발주 가능 여부를 반드시 확인합니다." },
+            { role: "마케팅", text: "네이버 플레이스 및 스마트스토어 관리 시 '이지원'과 '그린에너시스(김해 동부 대리점)'의 사업자 정보와 프로모션(예: 과거 김치 기부 등 구형 이벤트)이 섞이지 않도록 분리 관리합니다." }
+          ],
+          checklist: [
+            "본사 공식몰 가격(구독 기준 예상가)과 당사 대리점 도매 매입 가격의 차이를 설명할 수 있는가?",
+            "제조사 물류 전산 오픈 시간(07:00) 및 마감 시간(10:00)을 인지하고 있는가?",
+            "이지원, 그린에너시스, 올바로 3개 사업자의 현재 역할 및 이관 방향을 구분했는가?"
+          ],
+          summary: [
+            "당사는 본사로부터 물량을 대량 매입하는 유통 대리점 구조를 갖추어 본사 예상가 대비 높은 가격 경쟁력을 보유합니다.",
+            "동절기 성수기에는 매일 오전 7시 물류 전산 오픈과 동시에 재고를 확보해야 하므로 상담 시 일정을 신중히 안내합니다.",
+            "현재 보일러 주력 채널은 '이지원'과 '그린에너시스(김해 동부 대리점)' 두 곳으로 운영됩니다."
+          ],
+          quiz: {
+            question: "Q7. 고객이 '경동나비엔 공식 홈페이지에 적힌 가격보다 여기가 훨씬 저렴한데 정품이 맞나요?'라고 문의했을 때 가장 정확한 답변은?",
+            options: [
+              "이월된 중고 리퍼 제품을 사용하기 때문에 저렴합니다.",
+              "본사 홈페이지는 구독 서비스 기준의 예상 소비자가이며, 당사는 본사 물량을 대량 매입하는 공식 유통 대리점이라 저렴하게 공급할 수 있습니다.",
+              "설치비와 연통 자재비를 모두 제외한 본체만의 가격이기 때문입니다."
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 제조사 본사 몰 가격은 구독 기준 예상가이며, 당사는 대량 매입 유통 대리점 할인 단가를 적용해 합리적인 가격에 정품을 공급합니다."
+          }
+        },
+        {
+          id: "ch08",
+          num: "08",
+          title: "온라인 상품 운영 실무",
+          goal: "판매 채널별(네이버 스마트스토어, 쿠팡, 지마켓·옥션) 수수료 구조에 따른 판매가 차등 정책을 적용하고, 신규 상품 등록 및 썸네일·상세페이지 검수 실무를 수행할 수 있습니다.",
+          terms: [
+            { name: "채널별 수수료 차등 가격 정책", desc: "네이버 스마트스토어는 결제 수수료(5% 미만)가 가장 낮아 기준가로 운영하며, 오픈마켓(ESM 11%대, 쿠팡 15% 이상)은 높은 수수료를 반영해 스마트스토어보다 약 5~10만 원 높게 책정합니다." },
+            { name: "스마트스토어 유도 전략", desc: "수수료 부담이 큰 오픈마켓 유입 고객의 마진 손실을 방어하기 위해 오픈마켓 판매가를 상향 설정하고 주력 매출을 스마트스토어로 집중합니다." },
+            { name: "신규 모델 일괄 동기화", desc: "신규 모델(예: 대성쎌틱 DS320, DIB) 등록 시 스마트스토어뿐만 아니라 쿠팡·지마켓 등 연동 채널에도 차등 가격을 적용해 동시에 업데이트합니다." }
+          ],
+          visualSvg: `
+            <svg viewBox="0 0 760 225" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+              <rect x="15" y="10" width="730" height="205" rx="8" fill="#FFFFFF" stroke="#D5DFE6" stroke-width="1.5"/>
+              <text x="380" y="36" fill="#183448" font-size="13.5" font-weight="800" text-anchor="middle">온라인 판매 채널별 수수료 및 판매가 책정 기준</text>
+
+              <!-- Channel 1: Naver -->
+              <rect x="35" y="55" width="215" height="140" rx="6" fill="#E8F5EF" stroke="#2A7B5C" stroke-width="1.5"/>
+              <text x="142" y="80" fill="#1D5B43" font-size="13" font-weight="800" text-anchor="middle">1. 네이버 스마트스토어</text>
+              <text x="142" y="102" fill="#183448" font-size="12" font-weight="700" text-anchor="middle">수수료: 약 5% 미만</text>
+              <rect x="55" y="115" width="175" height="28" rx="4" fill="#2A7B5C"/>
+              <text x="142" y="133" fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="middle">기준 판매가 (최저가 주력)</text>
+              <text x="142" y="165" fill="#1D5B43" font-size="11" text-anchor="middle">• 당사 주력 공식 몰 역할</text>
+              <text x="142" y="181" fill="#1D5B43" font-size="11" text-anchor="middle">• 신제품 최우선 등록 채널</text>
+
+              <!-- Channel 2: ESM -->
+              <rect x="272" y="55" width="215" height="140" rx="6" fill="#F0F3F5" stroke="#396F86" stroke-width="1.5"/>
+              <text x="379" y="80" fill="#183448" font-size="13" font-weight="800" text-anchor="middle">2. 지마켓 · 옥션 (ESM)</text>
+              <text x="379" y="102" fill="#396F86" font-size="12" font-weight="700" text-anchor="middle">수수료: 약 11% 내외</text>
+              <rect x="292" y="115" width="175" height="28" rx="4" fill="#396F86"/>
+              <text x="379" y="133" fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="middle">네이버가 + 5~10만 원 상향</text>
+              <text x="379" y="165" fill="#526474" font-size="11" text-anchor="middle">• 수수료율 반영 차등 등록</text>
+              <text x="379" y="181" fill="#526474" font-size="11" text-anchor="middle">• 역마진 방지 가격 세팅</text>
+
+              <!-- Channel 3: Coupang -->
+              <rect x="510" y="55" width="215" height="140" rx="6" fill="#FDF3E8" stroke="#E99542" stroke-width="1.5"/>
+              <text x="617" y="80" fill="#B45D0E" font-size="13" font-weight="800" text-anchor="middle">3. 쿠팡 (Coupang)</text>
+              <text x="617" y="102" fill="#B45D0E" font-size="12" font-weight="700" text-anchor="middle">수수료: 15% 이상</text>
+              <rect x="530" y="115" width="175" height="28" rx="4" fill="#E99542"/>
+              <text x="617" y="133" fill="#FFFFFF" font-size="12" font-weight="700" text-anchor="middle">네이버가 + 약 10만 원 상향</text>
+              <text x="617" y="165" fill="#183448" font-size="11" text-anchor="middle">• 고수수료 구조로 상향 필수</text>
+              <text x="617" y="181" fill="#183448" font-size="11" text-anchor="middle">• 네이버 스토어 유입 유도</text>
+            </svg>
+          `,
+          visualCaption: "그림 8-1. 판매 채널별 수수료율에 따른 판매가 차등 운영 정책",
+          tableHtml: `
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>점검 영역</th>
+                  <th>실무 운영 원칙</th>
+                  <th>주요 오류 사례 및 예방 조치</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>판매가 책정</strong></td>
+                  <td>네이버 기준가 대비 쿠팡·ESM <strong>+5~10만 원</strong> 상향 등록</td>
+                  <td>네이버 가격을 쿠팡에 그대로 복사 등록 시 수수료(15%+)로 인한 역마진 발생</td>
+                </tr>
+                <tr>
+                  <td><strong>이미지·모델명 매칭</strong></td>
+                  <td>모델명(예: DIB vs DMB)과 실제 제품 외관 이미지 일치 검증</td>
+                  <td>단종 모델(DMB) 상품명에 신형(DIB) 사진이 혼용된 구형 페이지 일제 정비</td>
+                </tr>
+                <tr>
+                  <td><strong>옵션 및 추가구성</strong></td>
+                  <td>용량(13~35), 배관(K/L), 조절기 호환 옵션을 명확히 분리</td>
+                  <td>기존 등록된 호환 조절기 옵션을 임의 삭제하지 않고 호환 모델명만 보완 표기</td>
+                </tr>
+                <tr>
+                  <td><strong>채널 동기화</strong></td>
+                  <td>이지원 & 그린에너시스 스마트스토어 + 쿠팡·ESM 동시 반영</td>
+                  <td>한 채널만 신제품을 올리고 타 오픈마켓에 누락되는 현상 방지</td>
+                </tr>
+              </tbody>
+            </table>
+          `,
+          practices: [
+            { role: "채널 운영", text: "신제품 등록 시 ① 이지원 스마트스토어 → ② 그린에너시스 스마트스토어 → ③ 쿠팡·지마켓/옥션(+5~10만 원 차등가) 순서로 누락 없이 등록합니다." },
+            { role: "디자인 제작", text: "상세페이지 제작 시 '친환경 보조금 배너 제거', '단종 모델명 제거', '권장 평수(×2) 안내표 삽입', '배수구 확인 안내' 4대 필수 체크 항목을 기본 템플릿화합니다." },
+            { role: "CS/사무", text: "전화 취소·일정 변경 접수 시 해당 주문 건이 어느 채널(이지원/그린에너시스, 네이버/쿠팡) 유입인지 먼저 확인한 뒤 당일 오전 10시 물류 마감 전에 발주 상태를 수정합니다." }
+          ],
+          checklist: [
+            "쿠팡 및 지마켓/옥션 상품 가격이 네이버 스마트스토어 대비 5~10만 원 높게 설정되었는가?",
+            "신제품 등록 시 이지원과 그린에너시스 양쪽 채널 및 오픈마켓에 모두 반영되었는가?",
+            "썸네일 이미지와 상품명의 모델명(화이트/블랙 컬러 포함)이 정확히 일치하는가?",
+            "기존 등록된 호환 액세서리(조절기 등)를 임의 삭제하지 않고 담당자 확인을 거쳤는가?"
+          ],
+          summary: [
+            "네이버 스마트스토어는 수수료가 5% 미만으로 가장 낮아 기준가로 운영하며, 쿠팡(15%+)과 지마켓·옥션(11%대)은 수수료 보전을 위해 네이버보다 5~10만 원 비싸게 등록합니다.",
+            "신제품 등록 시 모델명과 제품 이미지(컬러·신구형 여부)가 일치하는지 반드시 교차 검수합니다.",
+            "기존 스토어에 등록된 옵션이나 상품을 임의로 삭제하지 말고 단종 여부와 호환성을 담당자와 확인한 뒤 처리합니다."
+          ],
+          quiz: {
+            question: "Q8. 네이버 스마트스토어에 65만 원으로 등록한 신형 콘덴싱 보일러를 쿠팡에 등록할 때 올바른 가격 정책은?",
+            options: [
+              "동일하게 65만 원으로 등록해 쿠팡 최저가를 맞춘다.",
+              "쿠팡의 높은 판매 수수료(15% 이상)를 반영해 네이버보다 약 5~10만 원 높인 70~75만 원 선으로 등록한다.",
+              "쿠팡에는 무료 설치비를 제외하고 55만 원으로 등록한다."
+            ],
+            answer: 1,
+            explanation: "정답은 2번입니다. 쿠팡은 수수료율이 15% 이상으로 높기 때문에 네이버 기준가와 동일하게 등록하면 마진 손실이 발생합니다. 당사 운영 원칙에 따라 네이버가 대비 약 5~10만 원 높게 책정해야 합니다."
+          }
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 2. APPLICATION STATE & RENDERING ENGINE
+    // =========================================================================
+    let completedChapters = JSON.parse(localStorage.getItem('easyone_boiler_completed') || '[]');
+    let activeChapterId = 'ch01';
+
+    function initApp() {
+      renderNav();
+      renderChapters();
+      updateProgressUI();
+      selectChapter('ch01');
+    }
+
+    function renderNav() {
+      const navList = document.getElementById('navList');
+      navList.innerHTML = COURSE_DATA.chapters.map(ch => {
+        const isDone = completedChapters.includes(ch.id);
+        return `
+          <li class="nav-item">
+            <button class="nav-btn ${ch.id === activeChapterId ? 'active' : ''}" id="nav-${ch.id}" onclick="selectChapter('${ch.id}')">
+              <span class="nav-num">${ch.num}</span>
+              <span class="nav-title-text">${ch.title}</span>
+              <span class="nav-check ${isDone ? 'done' : ''}" id="check-${ch.id}">
+                ${isDone ? '<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#FFF" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </span>
+            </button>
+          </li>
+        `;
+      }).join('');
+    }
+
+    function renderChapters() {
+      const container = document.getElementById('chapterContainer');
+      container.innerHTML = COURSE_DATA.chapters.map((ch, idx) => {
+        const isDone = completedChapters.includes(ch.id);
+        const nextCh = COURSE_DATA.chapters[idx + 1];
+
+        return `
+          <article class="chapter-card" id="card-${ch.id}" style="display: ${ch.id === activeChapterId ? 'block' : 'none'};">
+            <!-- 1. 챕터 제목 및 학습 목표 -->
+            <header class="chapter-header">
+              <div class="chapter-eyebrow">CHAPTER ${ch.num} · EASY ONE PRODUCT MANUAL</div>
+              <h1 class="chapter-title">${ch.num}. ${ch.title}</h1>
+              <div class="learning-goal">
+                <strong>학습 목표</strong> ${ch.goal}
+              </div>
+            </header>
+
+            <!-- 2. 핵심 용어 정의 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 01</span> 핵심 용어 정의</h2>
+              <div class="terms-grid">
+                ${ch.terms.map(t => `
+                  <div class="term-box">
+                    <div class="term-name">${t.name}</div>
+                    <div class="term-desc">${t.desc}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- 3. 시각화된 개념 설명 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 02</span> 시각화된 개념 설명</h2>
+              <div class="visual-frame">
+                ${ch.visualSvg}
+                <div class="visual-caption">${ch.visualCaption}</div>
+              </div>
+            </section>
+
+            <!-- 4. 주요 제품 또는 사례 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 03</span> 주요 제품 사양 및 실무 기준표</h2>
+              ${ch.tableHtml}
+            </section>
+
+            <!-- 5. 실제 업무 적용 방법 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 04</span> 직무별 실제 업무 적용 방법</h2>
+              <ul class="practice-list">
+                ${ch.practices.map(p => `
+                  <li class="practice-item">
+                    <span class="role-badge">${p.role}</span>
+                    <div>${p.text}</div>
+                  </li>
+                `).join('')}
+              </ul>
+            </section>
+
+            <!-- 6. 실무 체크리스트 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 05</span> 실무 적용 체크리스트</h2>
+              <div class="checklist-box">
+                ${ch.checklist.map((item, cIdx) => `
+                  <label class="check-row">
+                    <input type="checkbox" id="chk-${ch.id}-${cIdx}" />
+                    <span>${item}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </section>
+
+            <!-- 7. 핵심 내용 요약 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 06</span> 핵심 내용 요약</h2>
+              <div class="summary-box">
+                <ul>
+                  ${ch.summary.map(s => `<li>${s}</li>`).join('')}
+                </ul>
+              </div>
+            </section>
+
+            <!-- 8. 학습 확인 퀴즈 -->
+            <section class="section-block">
+              <h2 class="section-heading"><span class="section-step-badge">STEP 07</span> 학습 확인 퀴즈</h2>
+              <div class="quiz-box">
+                <div class="quiz-q">${ch.quiz.question}</div>
+                <div class="quiz-options">
+                  ${ch.quiz.options.map((opt, oIdx) => `
+                    <label class="quiz-opt">
+                      <input type="radio" name="quiz-${ch.id}" value="${oIdx}" onchange="checkQuiz('${ch.id}', ${oIdx})" />
+                      <span>${opt}</span>
+                    </label>
+                  `).join('')}
+                </div>
+                <div class="quiz-feedback" id="quiz-fb-${ch.id}"></div>
+              </div>
+            </section>
+
+            <!-- 챕터 하단 컨트롤 -->
+            <footer class="chapter-footer">
+              <button class="btn-complete ${isDone ? 'completed' : ''}" id="btn-done-${ch.id}" onclick="toggleComplete('${ch.id}')">
+                ${isDone ? '✓ 학습 완료됨 (클릭 시 해제)' : '이 챕터 학습 완료 체크'}
+              </button>
+              ${nextCh ? `<button class="btn-next" onclick="selectChapter('${nextCh.id}')">다음 챕터: ${nextCh.num}. ${nextCh.title} →</button>` : '<span style="font-size:13px; color:var(--color-success); font-weight:700;">마지막 챕터입니다.</span>'}
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function selectChapter(id) {
+      activeChapterId = id;
+      COURSE_DATA.chapters.forEach(ch => {
+        const card = document.getElementById(`card-${ch.id}`);
+        const navBtn = document.getElementById(`nav-${ch.id}`);
+        if (card) card.style.display = (ch.id === id) ? 'block' : 'none';
+        if (navBtn) navBtn.classList.toggle('active', ch.id === id);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function toggleComplete(id) {
+      if (completedChapters.includes(id)) {
+        completedChapters = completedChapters.filter(item => item !== id);
+      } else {
+        completedChapters.push(id);
+      }
+      localStorage.setItem('easyone_boiler_completed', JSON.stringify(completedChapters));
+      renderNav();
+      updateProgressUI();
+
+      const btn = document.getElementById(`btn-done-${id}`);
+      const isDone = completedChapters.includes(id);
+      if (btn) {
+        btn.classList.toggle('completed', isDone);
+        btn.textContent = isDone ? '✓ 학습 완료됨 (클릭 시 해제)' : '이 챕터 학습 완료 체크';
+      }
+    }
+
+    function updateProgressUI() {
+      const total = COURSE_DATA.chapters.length;
+      const count = completedChapters.length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progressText').textContent = `${count} / ${total} 완료 (${pct}%)`;
+      document.getElementById('progressBar').style.width = `${pct}%`;
+    }
+
+    function checkQuiz(chId, selectedIdx) {
+      const ch = COURSE_DATA.chapters.find(c => c.id === chId);
+      const fb = document.getElementById(`quiz-fb-${chId}`);
+      if (!ch || !fb) return;
+
+      if (selectedIdx === ch.quiz.answer) {
+        fb.className = 'quiz-feedback correct';
+        fb.innerHTML = `<strong>정답입니다!</strong> ${ch.quiz.explanation}`;
+      } else {
+        fb.className = 'quiz-feedback wrong';
+        fb.innerHTML = `<strong>오답입니다.</strong> 다시 선택해 보세요. (${ch.quiz.explanation})`;
+      }
+    }
+
+    function handleSearch(keyword) {
+      const q = keyword.trim().toLowerCase();
+      const panel = document.getElementById('searchResultsPanel');
+      const list = document.getElementById('searchResultsList');
+      const countEl = document.getElementById('searchCount');
+
+      if (!q) {
+        panel.classList.remove('visible');
+        return;
+      }
+
+      const matches = [];
+      COURSE_DATA.chapters.forEach(ch => {
+        const textPool = [
+          ch.title,
+          ch.goal,
+          ...ch.terms.map(t => `${t.name} ${t.desc}`),
+          ...ch.practices.map(p => p.text),
+          ...ch.summary
+        ].join(' ').toLowerCase();
+
+        if (textPool.includes(q)) {
+          const matchedTerm = ch.terms.find(t => (`${t.name} ${t.desc}`).toLowerCase().includes(q));
+          matches.push({
+            id: ch.id,
+            title: `CHAPTER ${ch.num}. ${ch.title}`,
+            snippet: matchedTerm ? `${matchedTerm.name}: ${matchedTerm.desc}` : ch.goal
+          });
+        }
+      });
+
+      countEl.textContent = matches.length;
+      if (matches.length === 0) {
+        list.innerHTML = `<div style="font-size:13.5px; color:var(--color-text-muted); padding:8px 0;">'${keyword}'에 대한 검색 결과가 없습니다.</div>`;
+      } else {
+        list.innerHTML = matches.map(m => `
+          <div class="search-result-item" onclick="selectChapter('${m.id}'); clearSearch();">
+            <div class="sr-title" style="font-weight:700; font-size:14px; color:var(--color-main);">${m.title}</div>
+            <div style="font-size:12.5px; color:var(--color-text-muted); margin-top:2px;">${m.snippet}</div>
+          </div>
+        `).join('');
+      }
+      panel.classList.add('visible');
+    }
+
+    function clearSearch() {
+      document.getElementById('searchInput').value = '';
+      document.getElementById('searchResultsPanel').classList.remove('visible');
+    }
+
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('open');
+    }
+
+    function printAllChapters() {
+      window.print();
+    }
+
+    // Initialize
+    initApp();
+  </script>
+</body>
+</html>
